@@ -1,0 +1,100 @@
+package relationshipsinterface;
+
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+// Interface for setting and getting priority levels
+interface Priority {
+    int MIN_PRIORITY = 1;
+    int MED_PRIORITY = 5;
+    int MAX_PRIORITY = 10;
+
+    void setPriority(int priority);
+    int getPriority();
+}
+
+// Interface for setting and getting complexity levels
+interface Complexity {
+    void setComplexity(int complexity);
+    int getComplexity();
+}
+
+// Task class that tracks name, priority, and complexity, and allows sorting
+class Task implements Priority, Complexity, Comparable<Task> {
+    private String name;
+    private int priority;
+    private int complexity;
+
+    // Constructor to create a new Task
+    public Task(String name, int priority, int complexity) {
+        this.name = name;
+        this.priority = priority;
+        this.complexity = complexity;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    @Override
+    public void setPriority(int priority) {
+        this.priority = priority;
+    }
+
+    @Override
+    public int getPriority() {
+        return priority;
+    }
+
+    @Override
+    public void setComplexity(int complexity) {
+        this.complexity = complexity;
+    }
+
+    @Override
+    public int getComplexity() {
+        return complexity;
+    }
+
+    // Sorts tasks from highest to lowest priority (uses complexity if tied)
+    @Override
+    public int compareTo(Task other) {
+        if (this.priority != other.priority) {
+            return Integer.compare(other.priority, this.priority);
+        }
+        return Integer.compare(other.complexity, this.complexity);
+    }
+
+    // Formats the task details into neat columns for printing
+    @Override
+    public String toString() {
+        return String.format("%-25s | Priority: %2d | Complexity: %2d",
+                name, priority, complexity);
+    }
+}
+
+public class RelationshipsInterface {
+
+    public static void main(String[] args) {
+        List<Task> tasks = new ArrayList<>();
+
+        // Add tasks to the list
+        tasks.add(new Task("Go to the gym", Priority.MED_PRIORITY, 5));
+        tasks.add(new Task("Study for midterm", Priority.MAX_PRIORITY, 8));
+        tasks.add(new Task("Feed my leopard geckos", Priority.MAX_PRIORITY, 2));
+        tasks.add(new Task("Capstone project", Priority.MAX_PRIORITY, 10));
+        tasks.add(new Task("Reply to emails", Priority.MIN_PRIORITY, 2));
+
+        // Sort the tasks using compareTo()
+        Collections.sort(tasks);
+
+        // Print the ranked list
+        System.out.println("Ranked To-Do List (by Priority, then Complexity):");
+        int rank = 1;
+        for (Task t : tasks) {
+            System.out.println(rank + ". " + t);
+            rank++;
+        }
+    }
+}
