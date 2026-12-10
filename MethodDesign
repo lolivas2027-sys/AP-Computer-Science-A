@@ -1,0 +1,162 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Main.java to edit this template
+ */
+package methoddesign;
+
+import java.util.ArrayList;
+import java.util.Scanner;
+
+/**
+ *
+ * @author lolivas2027
+ */
+public class MethodDesign {
+
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String[] args) {
+        Scanner input = new Scanner(System.in);
+        ArrayList<Student> students = new ArrayList<>();
+
+        System.out.print("How many students? ");
+        int amount = input.nextInt();
+
+        for (int i = 0; i < amount; i++) {
+            System.out.print("First name: ");
+            String first = input.next();
+
+            System.out.print("Last name: ");
+            String last = input.next();
+
+            Student st1 = new Student(first, last);
+
+            for (int j = 1; j <= 3; j++) {
+                System.out.print("Course " + j + " score: ");
+                int score = input.nextInt();
+                st1.setTestScore(j, score);
+            }
+
+            students.add(st1);
+        }
+
+        // Display student information
+        System.out.println("\n--- Student Summary ---");
+        for (Student student : students) {
+            System.out.println(student);
+        }
+
+        input.close();
+    }
+}
+
+// Student class
+class Student {
+    private String firstName, lastName;
+    private Course c1;
+    private Course c2;
+    private Course c3;
+
+    // Empty constructor
+    public Student() {
+        firstName = "";
+        lastName = "";
+        c1 = new Course();
+        c2 = new Course();
+        c3 = new Course();
+    }
+
+    // Constructor with student name
+    public Student(String first, String last) {
+        firstName = first;
+        lastName = last;
+        c1 = new Course();
+        c2 = new Course();
+        c3 = new Course();
+    }
+
+    // Constructor with three course objects
+    public Student(String first, String last,
+                   Course course1, Course course2,
+                   Course course3) {
+        firstName = first;
+        lastName = last;
+        c1 = course1;
+        c2 = course2;
+        c3 = course3;
+    }
+
+    // Set test score for a course
+    public void setTestScore(int course, int score) {
+        if (course == 1) {
+            c1.setTestScore(score);
+        } else if (course == 2) {
+            c2.setTestScore(score);
+        } else if (course == 3) {
+            c3.setTestScore(score);
+        }
+    }
+
+    
+    // Get test score for a course
+    public int getTestScore(int course) {
+        if (course == 1) {
+            return c1.getTestScore();
+        } else if (course == 2) {
+            return c2.getTestScore();
+        } else if (course == 3) {
+            return c3.getTestScore();
+        }
+
+        return -1;
+    }
+
+    // Calculate average of three test scores
+    public double getAverage() {
+        return (c1.getTestScore() +
+                c2.getTestScore() +
+                c3.getTestScore()) / 3.0;
+    }
+
+    // Return student details
+    @Override
+    public String toString() {
+        String result;
+
+        result = firstName + " " + lastName + "\n";
+        result += "Course 1: " + getTestScore(1) + "\n";
+        result += "Course 2: " + getTestScore(2) + "\n";
+        result += "Course 3: " + getTestScore(3) + "\n";
+        result += String.format("Average: %.2f\n", getAverage());
+
+        return result;
+    }
+}
+
+// Course class
+class Course {
+    private int score = 0;
+    private String courseName;
+
+    // Empty constructor
+    public Course() {
+        courseName = "";
+        score = 0;
+    }
+
+    // Overloaded constructor
+    public Course(String name) {
+        courseName = name;
+        score = 0;
+    }
+
+    public int setTestScore(int inScore) {
+        score = inScore;
+        return score;
+    }
+
+    public int getTestScore() {
+        return score;
+    }
+}
